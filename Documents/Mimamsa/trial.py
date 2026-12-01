@@ -12,6 +12,7 @@ if uploaded_file is not None:
     st.write(df[['adm_no','First name']].value_counts())
     num_cases=st.number_input("Enter the number of tests to be considred",min_value=1,max_value=30,
     value=10,step=1)
+    col=next((c for c in df.columns if c.startswith ('Grade/')), None)
     def calculate_average(group):
         best_marks=group.nlargest(int(num_cases),'Grade/12.00')
         avera=best_marks['Grade/12.00'].sum()/num_cases
