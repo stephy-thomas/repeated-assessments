@@ -14,7 +14,7 @@ if uploaded_file is not None:
     value=10,step=1)
     col=next((c for c in df.columns if c.startswith ('Grade/')), None)
     def calculate_average(group):
-        best_marks=group.nlargest(int(num_cases),'Grade/12.00')
+        best_marks=group.nlargest(int(num_cases),col)
         avera=best_marks['Grade/12.00'].sum()/num_cases
         return(avera)
     result=df.groupby('adm_no').apply(calculate_average).reset_index(name='Average Mark')
